@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfólio de Desenvolvedor PHP/Laravel - Projetos e habilidades">
+    <title>Edson Alves - Desenvolvedor</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --text: #1f2937;
+            --text-light: #6b7280;
+            --bg: #ffffff;
+            --bg-secondary: #f9fafb;
+            --border: #e5e7eb;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--bg);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            padding: 80px 0 60px;
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            font-size: 1.25rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.95;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .social-links a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+        }
+
+        .social-links a:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        section {
+            padding: 60px 0;
+        }
+
+        section h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--text);
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        .about {
+            background: var(--bg-secondary);
+        }
+
+        .about-content {
+            max-width: 700px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-light);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 30px;
+            transition: all 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary);
+        }
+
+        .project-card h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+
+        .project-card p {
+            color: var(--text-light);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .tech-tag {
+            background: #eff6ff;
+            color: var(--primary);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .project-links {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .project-links a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .project-links a:hover {
+            color: var(--primary-dark);
+        }
+
+        .skills {
+            background: var(--bg-secondary);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .skill-category h3 {
+            color: var(--text);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-item {
+            background: white;
+            color: var(--text);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            border: 1px solid var(--border);
+        }
+
+        footer {
+            background: var(--text);
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 60px;
+        }
+
+        footer p {
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            section h2 {
+                font-size: 1.5rem;
+            }
+
+            .projects-grid,
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Edson Alves da Silva Júnior</h1>
+            <p class="subtitle">Desenvolvedor PHP | Laravel | MySQL</p>
+            <div class="social-links">
+                <a href="https://github.com/EdsonAkaves" target="_blank">📁 GitHub</a>
+                <a href="https://linkedin.com/in/edsonakaves" target="_blank">💼 LinkedIn</a>
+                <a href="mailto:edson.akaves@gmail.com">📧 Email</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="about">
+        <div class="container">
+            <h2>Sobre Mim</h2>
+            <div class="about-content">
+                <p>
+                    Estudante de Ciência da Computação com foco em desenvolvimento backend usando PHP e Laravel. 
+                    Apaixonado por criar soluções eficientes e escaláveis, sempre buscando aprender novas tecnologias 
+                    e boas práticas de desenvolvimento.
+                </p>
+                <p style="margin-top: 15px;">
+                    Atualmente em busca da primeira oportunidade profissional como desenvolvedor, onde possa aplicar 
+                    meus conhecimentos e continuar crescendo na área.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <h2>Projetos em Destaque</h2>
+            <div class="projects-grid">
+                
+                <div class="project-card">
+                    <h3>Sistema de Gerenciamento de Tarefas</h3>
+                    <p>
+                        🚀 Sistema de gerenciamento de tarefas em PHP com arquitetura MVC. CRUD completo e MySQL.
+                    </p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">PHP</span>
+                        <span class="tech-tag">MySQL</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/EdsonAkaves/task-manager" target="_blank">→ Ver Código</a>
+                        <!-- <a href="https://projeto1.vercel.app" target="_blank">→ Demo ao Vivo</a> -->
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <h3>API REST</h3>
+                    <p>
+                        🔐 RESTful API desenvolvida em PHP puro com autenticação JWT, operações CRUD completas e sistema de recuperação de senha. Inclui segurança contra SQL Injection e autorização por usuário.
+                    </p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">PHP</span>
+                        <span class="tech-tag">JWT</span>
+                        <span class="tech-tag">MySQL</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/EdsonAkaves/php-vanilla-crud-api" target="_blank">→ Ver Código</a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <h3>Gerenciador de Orçamentos para Projetos</h3>
+                    <p>
+                        💰 Aplicação React para gerenciar orçamentos de projetos. CRUD completo com Hooks e consumo de API via json-server.
+                    </p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">JavaScript</span>
+                        <span class="tech-tag">React</span>
+                        <span class="tech-tag">JSON Server</span>
+                        <span class="tech-tag">React Router Dom</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/EdsonAkaves/projeto-costs-reactjs" target="_blank">→ Ver Código</a>
+                    </div>
+
+                </div>
+
+                <div class="project-card">
+                    <h3>Explorador de Filmes</h3>
+                    <p>
+                        🎬 Aplicação web para explorar filmes usando a API do TMDb. Desenvolvida com React, permite buscar filmes, filtrar por gêneros e visualizar detalhes completos.
+                    </p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">JavaScript</span>
+                        <span class="tech-tag">React</span>
+                        <span class="tech-tag">Styled Components</span>
+                        <span class="tech-tag">TMDb API</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/EdsonAkaves/movies-app" target="_blank">→ Ver Código</a>
+                        <a href="https://movies-app-phi-sand.vercel.app/" target="_blank">→ Demo ao Vivo</a>
+                    </div>
+
+                </div>
+                
+
+            </div>
+        </div>
+    </section>
+
+    <section class="skills">
+        <div class="container">
+            <h2>Habilidades Técnicas</h2>
+            <div class="skills-grid">
+                
+                <div class="skill-category">
+                    <h3>Backend</h3>
+                    <div class="skill-list">
+                        <span class="skill-item">PHP</span>
+                        <span class="skill-item">Laravel</span>
+                        <span class="skill-item">MySQL</span>
+                        <span class="skill-item">REST APIs</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Frontend</h3>
+                    <div class="skill-list">
+                        <span class="skill-item">HTML5</span>
+                        <span class="skill-item">CSS3</span>
+                        <span class="skill-item">JavaScript</span>
+                        <span class="skill-item">React</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Ferramentas</h3>
+                    <div class="skill-list">
+                        <span class="skill-item">Git</span>
+                        <span class="skill-item">GitHub</span>
+                        <span class="skill-item">Composer</span>
+                        <span class="skill-item">VS Code</span>
+                        <span class="skill-item">Insomnia</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Conceitos</h3>
+                    <div class="skill-list">
+                        <span class="skill-item">POO</span>
+                        <span class="skill-item">MVC</span>
+                        <span class="skill-item">Autenticação JWT</span>
+                        <span class="skill-item">Prepared Statements</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Edson Alves.</p>
+        </div>
+    </footer>
+</body>
+</html>
